@@ -10,6 +10,7 @@ import gc
 import json
 import logging
 import signal
+import sqlite3
 import threading
 import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -21,18 +22,20 @@ ROOT = Path(__file__).resolve().parents[1]
 LOG = logging.getLogger('goose.preview')
 # tests使用importlib加载入口，因此明确加入同目录，不依赖调用者cwd。
 sys.path.insert(0, str(ROOT/'scripts'))
+from goose_codex_hooks import EVENT_PATH, MAX_EVENT_BYTES, write_event
 from goose_codex_source import HookSource
 from goose_followup import FollowUpStore
 
 
 class StatusFeed:
     """缓存观察器的白名单字段；来源退出或八秒无心跳时清空任务，不保留假在线状态。"""
-    def __init__(self) -> None:
+    def __init__(self, source: HookSource | None = None) -> None:
         """初始化线程锁和停止事件；无参数/返回值，不启动子进程，无预期异常。"""
         self.lock, self.stop = threading.Lock(), threading.Event()
         self.payload = self.offline()
         self.last_signature = ''
-        self.source = HookSource()
+        self.source = source or HookSource()
+        self.on_change = None
 
     @staticmethod
     def offline() -> dict[str, Any]:
@@ -61,27 +64,41 @@ class StatusFeed:
         payload = {**self.offline(), 'peck_sequence':peck_sequence, 'status': data['status'], 'generated_at': data['generated_at'],
                    'tasks': tasks if data['status'] == 'online' else [],
                    'total': data['total'] if data['status'] == 'online' else 0}
-        signature = json.dumps([payload['status'], [(x['id'], x['state']) for x in payload['tasks']]])
-        if signature != self.last_signature:
-            LOG.info('CODEX_STATE_CHANGE status=%s total=%d states=%s', payload['status'], payload['total'], [x['state'] for x in payload['tasks']])
-            self.last_signature = signature
+        signature = json.dumps([payload['status'], payload['total'], peck_sequence, payload['tasks']])
         with self.lock:
             self.payload = payload
+            changed = signature != self.last_signature
+            self.last_signature = signature
+        if changed:
+            LOG.info('CODEX_STATE_CHANGE status=%s total=%d states=%s', payload['status'], payload['total'], [x['state'] for x in payload['tasks']])
+            notify = self.on_change
+            if notify is not None:
+                notify()
 
     def snapshot(self) -> dict[str, Any]:
         """返回安全副本；心跳超过八秒直接离线，无参数/未捕获异常，不在请求里读取Codex。"""
         with self.lock:
             return copy.deepcopy(self.payload) if time.time() - self.payload['generated_at'] < 8 else self.offline()
 
-    def poll(self) -> None:
-        """每两秒读取Hook元数据与增量生命周期，失败明确离线；不创建Node或其他常驻子进程。"""
-        while not self.stop.is_set():
+    def refresh(self) -> None:
+        """刷新已读标记、跟进计时和当前钩子状态。"""
+        with self.source.lock:
             try:
                 self.receive(json.dumps(self.source.snapshot()))
             except Exception as error:
                 LOG.warning('PYTHON_SOURCE_OFFLINE type=%s', type(error).__name__)
-                with self.lock:
-                    self.payload = self.offline()
+                self.receive(json.dumps(self.offline()))
+
+    def hook_event(self, event: dict) -> None:
+        """钩子到达后立即更新状态并唤醒蓝牙发送。"""
+        with self.source.lock:
+            if write_event(event, self.source.store):
+                self.refresh()
+
+    def poll(self) -> None:
+        """检查桌面已读变化、跟进计时和服务离线期间收到的钩子状态。"""
+        while not self.stop.is_set():
+            self.refresh()
             # SQLite/Python临时游标含循环引用；每轮仅收集年轻代，及时释放原生缓存，避免RSS堆积。
             gc.collect(0)
             self.stop.wait(2)
@@ -99,7 +116,7 @@ class StatusFeed:
 
 
 def handler_for(feed: StatusFeed):
-    """feed为缓存源，返回仅服务design目录与只读状态API的处理类，无网络副作用。"""
+    """返回本机预览和钩子 HTTP 处理器。"""
     class Handler(SimpleHTTPRequestHandler):
         def __init__(self, *args: Any, **kwargs: Any) -> None:
             """标准HTTP处理器参数原样传递；根目录固定design，连接错误由HTTPServer处理。"""
@@ -123,6 +140,36 @@ def handler_for(feed: StatusFeed):
             self.send_header('Content-Length', str(len(data)))
             self.end_headers()
             self.wfile.write(data)
+
+        def do_POST(self) -> None:
+            """只接受本机命令钩子的有界元数据。"""
+            if self.path != EVENT_PATH:
+                self.send_error(404)
+                return
+            port = self.server.server_port
+            if (self.headers.get('Host') not in {f'127.0.0.1:{port}', f'localhost:{port}'}
+                    or 'Origin' in self.headers or 'Sec-Fetch-Site' in self.headers
+                    or self.headers.get('X-Goose-Hook') != '1'):
+                self.send_error(403)
+                return
+            size = self.headers.get('Content-Length', '')
+            if self.headers.get_content_type() != 'application/json' or not size.isascii() or not size.isdecimal():
+                self.send_error(400)
+                return
+            if len(size) > 4 or not 1 <= int(size) <= MAX_EVENT_BYTES:
+                self.send_error(413)
+                return
+            self.connection.settimeout(1)
+            try:
+                feed.hook_event(json.loads(self.rfile.read(int(size))))
+            except (ValueError, TypeError, AttributeError):
+                self.send_error(400)
+                return
+            except (OSError, sqlite3.Error):
+                self.send_error(503)
+                return
+            self.send_response(204)
+            self.end_headers()
 
         def end_headers(self) -> None:
             """所有预览资源禁止缓存，刷新即可加载新JS；无参数/返回值，网络异常交给框架。"""
@@ -167,7 +214,19 @@ def main() -> None:
     try:
         if args.device:
             from goose_codex_sync import run
-            asyncio.run(run(argparse.Namespace(scan=False, once=False, watch=True, device=args.device, project_chars=args.project_chars, codex_control=feed.codex_control)))
+
+            async def stream_to_board() -> None:
+                loop = asyncio.get_running_loop()
+                wake = asyncio.Event()
+                feed.on_change = lambda: loop.call_soon_threadsafe(wake.set)
+                try:
+                    await run(argparse.Namespace(scan=False, once=False, watch=True, device=args.device,
+                                                 project_chars=args.project_chars, codex_control=feed.codex_control,
+                                                 wake=wake))
+                finally:
+                    feed.on_change = None
+
+            asyncio.run(stream_to_board())
         else:
             server.serve_forever()
     except (KeyboardInterrupt, asyncio.CancelledError):

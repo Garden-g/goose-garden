@@ -8,9 +8,9 @@
 
 ## Codex 聊天状态如何同步
 
-1. Codex 钩子在收到用户消息、工具调用结束、请求权限和中断时，把事件写入本地。Mac 上的常驻服务每两秒读取一次。
-2. 服务结合钩子事件、Codex 的聊天日志和桌面未读状态判断该显示什么。任务结束以 Codex 写下的完成记录为准。服务也会从 Codex 的 SQLite 历史补读状态，按时间采用较新的记录。
-3. 服务通过蓝牙把列表发给板子，通常每五秒同步一次。板子收到后会回执。
+1. Codex 的 `UserPromptSubmit`、`PostToolUse`、`PermissionRequest`、`Stop` 和 `Interrupt` 钩子直接把状态发给 Mac 上的本地服务。`Stop` 标记本轮完成，`Interrupt` 标记本轮被打断。
+2. 服务结合桌面聊天标题和当前未读标记更新列表。钩子只发送状态、会话 ID、轮次和时间。聊天日志和历史轮次数据库不参与同步。服务临时不可用时，钩子保存最新状态，供服务恢复后接收。
+3. 列表有变化时立即通过蓝牙发送，板子收到后会回执。空闲时保留五秒心跳。
 
 ## 项目目录
 
@@ -34,4 +34,4 @@ python3 -m unittest discover -s tests -p 'test_loong_service.py'
 
 固件使用 Arduino CLI 和 Arduino-ESP32 3.3.12。将 [Waveshare 板卡资料](https://github.com/waveshareteam/ESP32-S3-RLCD-4.2/tree/d8bf7813d3b53251577ff03c03596ad6ad3acae0) 的 `examples/arduino/libraries` 提供给 Arduino CLI 的 `--libraries` 参数，编译目标为 `firmware/goose_garden`，板卡参数见 [upload_goose.py](scripts/upload_goose.py)。
 
-Mac 桥接入口为 `scripts/goose_preview.py`。首次运行需使用本机启用时间（Unix 秒）创建 `build/goose-waiting-since.json`，格式为 `{"since": 启用时间}`。设备连接参数由本机提供，详见 `--help`。密钥、设备运行状态和本机日志保存在各自的本地配置目录。
+Mac 桥接入口为 `scripts/goose_preview.py`。在 Codex 用户钩子里配置上述事件运行 `scripts/goose_codex_hooks.py` 的绝对路径。需要在桌宠上显示同步提问时，可给 `request_user_input` 增加 `PreToolUse` 钩子。设备连接参数见 `--help`。

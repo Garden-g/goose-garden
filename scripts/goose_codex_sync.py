@@ -161,6 +161,18 @@ async def send_frame(client: Any, data: bytes, sequence: int, bridge: bool = Fal
             await asyncio.sleep(.02)
 
 
+async def wait_for_update(wake: asyncio.Event | None, timeout: float) -> bool:
+    """等待新的任务状态，或在规定时间后继续发送心跳。"""
+    if wake is None:
+        await asyncio.sleep(timeout)
+        return False
+    try:
+        await asyncio.wait_for(wake.wait(), timeout)
+    except TimeoutError:
+        return False
+    return True
+
+
 async def run(args: argparse.Namespace) -> None:
     """按显式CLI模式工作；默认只编码不连BLE，args为解析参数，失败抛异常供入口记日志。"""
     if not args.scan and not args.once and not args.watch:
@@ -201,6 +213,7 @@ async def run(args: argparse.Namespace) -> None:
                 last_commit = time.time()
                 phone_cache=None
                 phone_supported=getattr(args,'codex_control',None) is not None and client.services.get_characteristic(PHONE_REQUEST) is not None
+                wake = getattr(args, 'wake', None)
                 while client.is_connected:
                     if time.time() - last_commit > 20:
                         # 睡眠导致的墙钟间隙：丢弃旧连接/服务句柄，不相信系统残留的is_connected。
@@ -225,6 +238,8 @@ async def run(args: argparse.Namespace) -> None:
                                     if len(raw)>2048:raw=b'{"ok":false,"error":"Catalog page too large"}'
                                     phone_cache=(request,int(parts[1]),raw)
                                 phone_result=phone_cache
+                        if wake is not None:
+                            wake.clear()
                         frame = await asyncio.to_thread(fetch_frame, getattr(args, 'project_chars', 48))
                         await ble_call(send_frame(client, frame, secrets.randbelow(0xffffffff)+1), 'frame', FRAME_TIMEOUT)
                         last_commit = time.time()
@@ -240,14 +255,16 @@ async def run(args: argparse.Namespace) -> None:
                         LOG.info('BLE_CODEX_COMMITTED bytes=%d tasks=%d online=%d states=%s',len(frame),frame[4],frame[1],states)
                         if args.once:
                             return
-                        # 五秒一次，带事务确认，不持续给开发板推大数据；TTL为20秒。
+                        # 状态变化立即发送。空闲时保留五秒心跳，板端TTL为20秒。
                         if phone_supported:
                             # 有手机操作时半秒内进入现有循环；仅读一个小特征值，不额外推送整屏。
                             for _ in range(10):
-                                await asyncio.sleep(.5)
+                                if await wait_for_update(wake, .5):
+                                    break
                                 waiting=bytes(await ble_call(client.read_gatt_char(PHONE_REQUEST),'phone pending'))
                                 if waiting!=b'GQ1|0':break
-                        else:await asyncio.sleep(5)
+                        else:
+                            await wait_for_update(wake, 5)
         except asyncio.CancelledError:
             raise
         except Exception as error:
