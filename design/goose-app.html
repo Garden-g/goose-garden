@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大鹅的小院 · Mate 40 Pro 交互预览</title>
+<style>
+:root{--screen-width:384px;--screen-height:792px;--bezel:8px;--safe-side:8px;--status-height:40px;--nav-height:80px;--paper:#f8f5e9;--ink:#283d30;--green:#335b3d;--muted:#65715e;--line:#dcdcc9;--yellow:#edce72}*{box-sizing:border-box}body{margin:0;background:#e8e9df;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid #bd8a25;outline-offset:3px}.workspace{max-width:1120px;margin:auto;padding:48px 32px;display:grid;grid-template-columns:1fr 414px;gap:90px;align-items:center;min-height:100vh}.intro{max-width:420px}.eyebrow{letter-spacing:3px;font-size:12px;color:var(--muted)}h1{font-family:"Songti SC",serif;font-size:55px;font-weight:600;line-height:1.28;margin:22px 0}.intro p{line-height:1.9;color:var(--muted);font-size:15px}.note{border-top:1px solid #c8cfbf;padding-top:20px;margin-top:36px}.tag{display:inline-block;border:1px solid #aab8a4;padding:7px 12px;border-radius:24px;font-size:12px}.phone{display:flex;flex-direction:column;background:var(--paper);border:8px solid #29372e;border-radius:43px;overflow:hidden;height:830px;box-shadow:0 24px 60px #29372e18;position:relative}.status{padding:15px 25px 8px;display:flex;justify-content:space-between;font-size:12px;font-weight:650}.demo{margin:4px 20px 0;font-size:11px;color:#76632f;background:#eee6ce;padding:7px 10px;border-radius:7px;text-align:center}main{flex:1;min-height:0;overflow:auto;padding:22px 22px 28px}header{display:flex;justify-content:space-between;align-items:center}header small{color:var(--muted);font-size:11px;letter-spacing:1px}h2{font-family:"Songti SC",serif;font-size:29px;font-weight:600;margin:6px 0 0}.badge{border:1px solid #bac5b3;border-radius:30px;padding:6px 9px;font-size:11px;white-space:nowrap}.garden{height:174px;position:relative;margin:19px -6px 0;background:#e8edda;border-radius:85px 85px 12px 12px;overflow:hidden}.garden svg{width:100%;height:100%;position:absolute;inset:0}.goose{position:absolute;left:130px;top:65px;width:96px;height:104px;background-image:url('assets/goose-spritesheet.png');background-size:768px 1144px;background-position:0 -104px;image-rendering:pixelated;animation:waddle 1.3s steps(4) infinite}.bubble{position:absolute;left:110px;top:25px;background:var(--paper);border:1px solid #a8b99a;border-radius:10px 10px 10px 0;padding:8px 12px;font-size:12px}.caption{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:12px 0 25px}.sectiontitle{display:flex;align-items:center;justify-content:space-between;margin:23px 0 13px}.sectiontitle h3{font-size:17px;margin:0}.link{background:none;border:0;color:var(--green);font-size:12px;padding:6px 0}.steps{list-style:none;padding:0;margin:0}.steps li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.num{font-family:Georgia,serif;font-size:22px;color:#859178}.product{flex:1;font-size:16px}.sub{font-size:11px;color:var(--muted);margin-top:5px}.primary{background:var(--green);color:var(--paper);border:0;border-radius:13px;width:100%;padding:15px 12px;font-weight:600;font-size:14px}.secondary{border:1px solid #b8c3ad;background:none;border-radius:12px;padding:13px;width:100%;font-size:13px}.device{border-top:1px solid var(--line);margin-top:22px;padding-top:17px}.devicehead{display:flex;justify-content:space-between;margin-bottom:12px;font-size:13px}.small{font-size:11px;color:var(--muted);line-height:1.7}.navbar{flex-shrink:0;height:77px;background:var(--paper);border-top:1px solid var(--line);display:flex;padding:8px 12px 13px;gap:8px}.navbar button{flex:1;border:0;background:none;font-size:11px;color:var(--muted);border-radius:14px}.navbar button.active{background:#e8eddb;color:var(--green);font-weight:650}.navicon{font-size:20px;display:block;margin-bottom:4px}.days{display:flex;gap:6px;margin:25px 0}.days button{width:39px;padding:12px 0;border:1px solid var(--line);background:none;border-radius:20px;font-size:12px}.days button.active{background:var(--green);color:var(--paper);border-color:var(--green)}.editor li{gap:9px}.editor input{width:100%;min-width:0;background:none;border:0;color:var(--ink);font-size:16px;padding:8px 0}.move{border:0;background:#ecebdc;border-radius:7px;padding:7px;font-size:12px}.delete{background:none;border:0;color:#876a53;padding:5px}.petactions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.petactions button{min-height:86px;background:#e8eddb;border:1px solid #c6d1b9;border-radius:13px;font-size:14px}.petactions span{font-size:23px;display:block;margin-bottom:8px}.toast{position:absolute;bottom:90px;left:22px;right:22px;background:var(--ink);color:var(--paper);font-size:12px;padding:12px 14px;border-radius:10px;text-align:center;display:none;z-index:5}.empty{padding:22px 0;color:var(--muted);font-size:13px}.syncnote{text-align:center;margin:10px 0;font-size:11px;color:var(--muted)}[hidden]{display:none!important}@keyframes waddle{to{background-position:-384px -104px}}@media(prefers-reduced-motion:reduce){.goose{animation:none}}@media(max-width:800px){.workspace{display:block;padding:24px 12px}.intro{margin:0 auto 25px;max-width:400px}.intro h1{font-size:30px;margin:10px 0}.intro p,.note{display:none}.phone{max-width:414px;margin:auto;height:830px}.tag{margin-top:12px}}
+
+/* Mate 40 Pro实机：当前1152×2376，DisplayInfo有效density480=3倍；
+   因而屏幕384×792 CSS px，左右曲面安全区各8，状态栏40。仅外壳随桌面缩放。 */
+.workspace{grid-template-columns:minmax(260px,1fr) 400px;gap:64px;max-width:1080px;padding:32px;align-items:center}
+.phone{width:calc(var(--screen-width) + 2 * var(--bezel));height:calc(var(--screen-height) + 2 * var(--bezel));min-width:calc(var(--screen-width) + 2 * var(--bezel));flex-shrink:0;border-radius:38px;border-width:8px;background:#101512;box-shadow:0 24px 60px #29372e20}
+.status{height:var(--status-height);min-height:var(--status-height);padding:0 15px 0 122px;align-items:center;background:#c8c7bd;position:relative;font-size:12px;letter-spacing:0;font-weight:500;color:#343831}
+.camera{position:absolute;left:13px;top:10px;width:48px;height:18px;background:#101512;border-radius:15px;box-shadow:inset 0 0 0 2px #222b25}
+.camera:before,.camera:after{content:'';position:absolute;top:5px;width:8px;height:8px;border-radius:50%;background:#202d36;box-shadow:inset 0 0 0 2px #121b22}.camera:before{left:8px}.camera:after{right:8px}
+main{margin:0 var(--safe-side);padding:16px 22px 30px;background:var(--paper);scrollbar-width:none;overscroll-behavior:contain;font-size:14px;line-height:1.5}main::-webkit-scrollbar{display:none}
+header{padding:8px 0 20px;min-height:92px}header small{font-size:12px;letter-spacing:0;line-height:18px}h2{font-family:inherit;font-size:29px;font-weight:600;line-height:1.3;margin:7px 0 0;letter-spacing:0}
+.badge{border:0;background:#e8edda;border-radius:9px;padding:5px 15px;font-size:11px;line-height:18px}
+.garden{margin:0;height:auto;aspect-ratio:1.85;border-radius:65px 65px 12px 12px;background:#e8edda}.garden svg{object-fit:fill}.goose{left:120px;top:68px;width:96px;height:104px;transform:scale(.82);transform-origin:top left}.bubble{left:105px;top:23px;font-size:11px;padding:5px 7px;border-radius:7px 7px 7px 0;white-space:nowrap}
+.caption{margin:12px 0 0;font-size:11px;line-height:18px;color:var(--ink)}
+.voicepanel{margin-top:46px;padding:16px;border-radius:16px;background:#e8edda}.voicepanel h3{margin:0;font-size:16px;font-weight:600;line-height:23px}.voicemessage{margin:8px 0 12px;font-size:13px;line-height:1.5;color:var(--green)}.voicepanel .small{font-size:11px;line-height:1.5;margin:8px 0 0}.voicepanel .primary{font-weight:500}
+.sectiontitle{min-height:48px;margin:0;gap:10px}.sectiontitle h3{font-size:18px}.link{font-size:13px;min-height:44px}.draft{color:#786735;font-size:11px;margin:0 0 4px}.steps li{min-height:65px;padding:12px 0;gap:16px}.num{font-family:inherit;font-size:24px;font-weight:400}.product{font-size:16px}.primary{min-height:50px;padding:12px;border-radius:13px;font-size:14px}.primary:disabled{background:#d9dbce;color:#8a9184;cursor:default}.device{margin-top:26px;border:0;padding:0}.devicehead{margin-bottom:14px;font-size:14px}.device .small{margin:10px 0 0;font-size:12px}
+.navbar{margin:0 var(--safe-side);height:var(--nav-height);min-height:var(--nav-height);padding:8px 0 12px;gap:0;border:0;background:var(--paper)}.navbar button{font-size:12px;border-radius:0;padding:0}.navbar button.active{background:transparent;color:var(--ink)}.navicon{height:32px;width:64px;line-height:32px;border-radius:20px;font-size:23px;margin:0 auto 4px}.navbar button.active .navicon{background:#e8edda}
+.days{gap:4px;margin:0 0 24px}.days button{flex:1;width:0;min-width:0;min-height:48px;padding:10px 0;border-radius:8px;font-size:14px}.editor li{gap:8px;min-height:69px}.editor .num{font-size:22px}.editor input{font-size:14px}.move,.delete{min-width:30px;min-height:36px;background:none;padding:4px;font-size:18px}.move:disabled{opacity:.25}.editor+.link{font-size:14px}.petactions{margin-top:24px}.petactions button{min-height:91px;aspect-ratio:1.7}.petactions span{font-size:27px}.petactions+p{font-size:12px!important}
+.preview-info{font-size:13px;line-height:1.8;color:var(--muted);margin-top:22px}.preview-info strong{color:var(--ink)}.demo{margin:20px 0 0;text-align:left;background:transparent;padding:0;color:var(--muted);font-size:12px}.preview-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.preview-controls button{background:transparent;border:1px solid #aab8a4;border-radius:20px;padding:8px 12px;font-size:12px}.preview-controls button.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}.toast{bottom:88px;left:20px;right:20px}
+@media(max-width:800px){.workspace{display:flex;flex-direction:column;gap:24px;padding:24px 12px}.intro{width:400px;max-width:100%;margin:0}.intro h1{font-size:28px}.intro .preview-info,.intro .demo{display:block}.phone{margin:0}.intro .tag{margin:0}.intro .note{display:none}}
+@media(max-width:430px){.workspace{padding-left:4px;padding-right:4px}.phone{zoom:calc((100vw - 16px)/400px)}}
+
+/* 首页精简稿：只改本地预览；护肤详情集中在计划页，留出后续功能空间。 */
+#home header{min-height:66px;padding:4px 0 16px}
+#home header small{font-size:10px;line-height:15px}
+#home h2{font-size:22px;line-height:1.25;margin-top:4px}
+.home-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
+.connection-button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:7px 12px;border:1px solid #bdc9b4;border-radius:18px;background:transparent;font-size:12px;line-height:20px}
+.connection-dot{width:6px;height:6px;border-radius:50%;background:#69875d}
+.connection-button[data-connected="false"] .connection-dot{background:#a4a797}
+.mic-button{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;padding:11px;border:0;border-radius:50%;background:var(--green);color:var(--paper);transition:background .15s,transform .15s}
+.mic-button svg{width:22px;height:22px}.mic-button:hover{background:#284930}.mic-button:active{transform:scale(.95)}
+.mic-button[aria-pressed="true"]{background:#78906a}.mic-button:disabled{background:#d9dbce;color:#8a9184;cursor:default}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* 手机交互预览：专注卡片仅模拟；正式App经BLE读写设备计时状态。 */
+.home-module{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:14px 15px}
+.module-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.module-heading h3{font-size:14px;font-weight:600;margin:0;line-height:22px}
+.duration-switch{display:flex;gap:2px;background:#eceee2;border-radius:16px;padding:2px}
+.duration-switch button{border:0;background:transparent;border-radius:13px;padding:4px 7px;font-size:10px;line-height:16px}
+.duration-switch button.active{background:var(--paper);box-shadow:0 1px 3px #283d3012}
+.focus-row{display:flex;align-items:center;justify-content:space-between;margin-top:7px;gap:12px}
+.focus-time{font-size:32px;line-height:40px;letter-spacing:1px;font-variant-numeric:tabular-nums;font-weight:500}
+.focus-action{background:var(--green);color:var(--paper);border:0;border-radius:18px;min-height:36px;padding:7px 13px;font-size:11px}
+.module-foot{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:10px;color:var(--muted);line-height:17px}
+.module-foot button{border:0;background:none;color:var(--muted);padding:0;font-size:10px;text-decoration:underline;text-underline-offset:3px;min-width:30px}
+.codex-source{font-size:9px;color:var(--muted);white-space:nowrap}
+.codex-task{font-size:13px;margin:8px 0 5px;line-height:19px;overflow-wrap:anywhere}
+.codex-state{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--green)}
+.codex-state:before{content:'';width:5px;height:5px;border-radius:50%;background:#78916d}
+.codex-state[data-state="review"]{color:#85703c}.codex-state[data-state="review"]:before{background:#b49a5c}
+.focus-card[data-phase="focus"]{background:#eff1e5}.focus-card[data-phase="done"]{background:#f1eddc}
+/* 可编辑空态文案：沿用小院配色，预览中行放大，文本按原空格保留。 */
+.empty-copy{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.empty-copy summary{font-size:14px;cursor:pointer;min-height:44px;display:flex;align-items:center}.empty-copy label{display:block;font-size:12px;color:var(--muted);margin:12px 0}.empty-copy input{display:block;width:100%;margin-top:6px;border:1px solid var(--line);background:var(--paper);padding:11px;border-radius:10px;color:var(--ink);font-size:14px}.empty-copy-preview{text-align:center;padding:14px 0;overflow:hidden}.empty-copy-preview p{white-space:pre-wrap;margin:10px 0;font-size:14px;overflow-wrap:anywhere}.empty-copy-preview p:nth-child(2){font-size:23px;font-weight:700}.empty-copy-preview p:last-child{font-size:24px}.empty-copy-actions{display:flex;align-items:center;gap:12px}.empty-copy-actions .primary{flex:1;width:auto}
+
+/* 安排：保留纸色和深绿，任务用留白分隔，操作固定在右侧，不挤压标题。 */
+#plan h2{font-size:26px}#plan header{min-height:66px}
+.arrange-tabs{display:flex;gap:4px;margin:20px 0 25px;padding:4px;background:#e8eddf;border-radius:14px}
+.arrange-tabs button{flex:1;min-height:40px;border:0;border-radius:10px;background:transparent;font-size:14px;color:var(--muted)}
+.arrange-tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);font-weight:600;box-shadow:0 1px 4px #283d300c}
+.arrange-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.arrange-heading h3{font-size:17px;margin:0;line-height:26px}
+.arrange-description{font-size:12px;line-height:20px;color:var(--muted);margin:8px 0 4px}
+#arrange-task-source{margin:0 0 10px;font-size:10px}
+.arrange-task-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line)}
+.arrange-task-name{font-size:14px;line-height:22px;font-weight:500;margin:0;overflow-wrap:anywhere}
+.arrange-task-meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:10px;color:var(--muted);margin-top:6px;line-height:17px}
+.arrange-task-meta span:first-child{overflow-wrap:anywhere;max-width:100%}
+.arrange-task-state{color:var(--green)}.arrange-ignore{border:1px solid #b8c3ad;border-radius:20px;min-width:54px;min-height:36px;padding:7px 10px;background:transparent;font-size:12px}
+.arrange-ignore:hover:not(:disabled){background:#e8eddf}.arrange-ignore:disabled{color:#a1a699;border-color:#d8dbcf;background:#eeeee4;cursor:not-allowed}.ignored-section{margin-top:22px;border-top:1px solid var(--line);padding-top:8px}.ignored-section summary{cursor:pointer;min-height:44px;font-size:13px;line-height:44px}.ignored-section summary span{font-size:11px;color:var(--muted);margin-left:6px}
+.ignored-section .arrange-task-name{color:var(--muted)}.arrange-footnote{font-size:10px;color:var(--muted);line-height:18px;margin:19px 0 0}
+#arrange-skin .days{margin-top:18px}#arrange-skin .sectiontitle h3{font-size:16px}
+.todo-entry{display:flex;gap:8px;margin:18px 0 6px}.todo-entry input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:transparent;padding:12px;font-size:13px;color:var(--ink)}.todo-entry button{border:0;background:var(--green);color:var(--paper);border-radius:12px;width:46px;font-size:22px}
+.todo-row{display:flex;align-items:center;gap:10px;min-height:60px;border-bottom:1px solid var(--line)}.todo-row label{display:flex;align-items:center;gap:10px;flex:1;min-width:0;font-size:14px;line-height:21px;overflow-wrap:anywhere}.todo-row input{accent-color:var(--green);width:17px;height:17px;flex-shrink:0}.todo-row[data-done="true"] label span{text-decoration:line-through;color:var(--muted)}.todo-row button{border:0;background:none;color:var(--muted);padding:10px;min-width:36px;font-size:18px}
+</style></head>
+<body><div class="workspace"><aside class="intro"><span class="eyebrow">GOOSE / POCKET GARDEN</span><h1>小院在桌上。<br>照顾在手里。</h1><p>Codex、护肤和待办，都在「安排」里。<br>哪些需要鹅提醒，由你做主。</p><span class="tag">HUAWEI Mate 40 Pro · 交互预览</span><div class="preview-info"><strong>按你手机当前显示设置</strong><br>1152 × 2376 · 逻辑视口 384 × 792<br>包含状态栏、曲面安全区和固定底部导航。<br>字体采用本机字库，与安卓实机略有差异。</div><div class="preview-controls"><button id="preview-connected" class="active">已连接</button><button id="preview-offline">未连接</button><button id="preview-reset">回到首页</button><button id="preview-arrange">查看安排</button></div><div class="preview-controls"><button id="simulate-key">模拟按 KEY</button><button id="simulate-expiry">模拟到点</button></div><div class="demo">这里可以切页、滚动、编辑和试动作。<br>蓝牙、同步和语音均为演示，不操作实物。</div><p class="note">之后先在这里调整布局和交互，<br>你确认后，再同步到安卓 App。</p></aside><div class="phone"><div class="status"><span class="camera" aria-hidden="true"></span><span id="clock">09:05</span><span>▂▄▆　▰</span></div><main>
+<section id="home"><header><div><small>把日子慢慢过，嘎。</small><h2>大鹅的小院</h2></div></header>
+<div class="garden" id="garden"><svg viewBox="0 0 350 193" fill="none" stroke="#738667" stroke-width="1.6" aria-hidden="true"><path d="M15 163H335M22 101L65 66L107 101H22ZM32 101V150H97V101M62 150V121H81V150M40 111H54V125H40ZM279 80V149M272 149H286M264 66L276 55H291V64H301V89L282 100L261 86Z"/><ellipse cx="278" cy="158" rx="42" ry="13"/><path d="M250 155H269M281 162H300M51 163V151M44 155L51 160L58 154M315 148V126L322 136M109 163L128 160M218 164L235 161M111 136H132V125H111V146M112 125V117"/><circle cx="51" cy="148" r="3"/><path d="M220 114H250V133H220ZM218 123H253M224 133L221 143M247 133L250 143"/></svg><div class="goose"></div><div class="bubble" id="speech">今晚也要好好照顾自己。</div></div><div class="caption"><span><span id="today-date"></span></span><span id="battery-label">设备电量约 100%</span></div><div class="home-controls"><button class="connection-button" id="connect" title="断开连接" aria-label="断开连接"><span class="connection-dot" aria-hidden="true"></span><span id="connection-label">已连接</span></button><button class="mic-button" id="voice-button" title="跟它说话" aria-label="跟它说话" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></button><span class="sr-only" id="voice-status" role="status" aria-live="polite"></span></div><article class="home-module focus-card" id="focus-card" data-phase="idle" aria-label="番茄钟预览"><div class="module-heading"><h3>专注一会儿</h3><div class="duration-switch" aria-label="专注时长"><button class="active" data-minutes="25" aria-pressed="true">25 分</button><button data-minutes="30" aria-pressed="false">30 分</button></div></div><div class="focus-row"><span class="focus-time" id="focus-time" aria-label="剩余25分钟">25:00</span><button class="focus-action" id="focus-action">开始专注</button></div><div class="module-foot"><span id="focus-note">按一下设备 KEY，开始 25 分钟</span><button id="focus-reset">重置</button></div><span class="sr-only" id="focus-announcement" role="status" aria-live="polite"></span></article>
+</section>
+<section id="plan" hidden>
+<header><div><small>要做的事，慢慢安排。</small><h2>安排</h2></div><span class="badge">交互预览</span></header>
+<div class="arrange-tabs" role="tablist" aria-label="安排分类"><button id="tab-tasks" role="tab" aria-selected="true" aria-controls="arrange-tasks" data-arrange="tasks">Codex</button><button id="tab-skin" role="tab" aria-selected="false" aria-controls="arrange-skin" data-arrange="skin">护肤</button><button id="tab-todo" role="tab" aria-selected="false" aria-controls="arrange-todo" data-arrange="todo">待办</button></div>
+<div id="arrange-tasks" role="tabpanel" aria-labelledby="tab-tasks"><div class="arrange-heading"><h3>鹅在惦记的事</h3><span id="arrange-task-count" class="small"></span></div><p class="arrange-description">只有待跟进、已过30分钟的对话可以撤下。</p><p id="arrange-task-source" class="small">正在读取 Macbook 上的任务…</p><div id="arrange-task-list" aria-live="polite"></div><p class="arrange-footnote">这里只演示撤下提醒，不会修改 Codex 或设备。<br>发新消息重新执行才再出现，只打开看看不会出现。</p></div>
+<div id="arrange-skin" role="tabpanel" aria-labelledby="tab-skin" hidden><div class="arrange-heading"><h3>一周护肤</h3><span class="small">晚上 23:00 显示</span></div><div class="days" id="days"></div><div class="sectiontitle"><h3 id="daytitle">周二 · 晚间顺序</h3><span class="small">从上往下涂</span></div><ol class="steps editor" id="editor"></ol><button class="link" id="add">＋ 添加一步</button><p class="small">点名称修改，用 ↑ ↓ 调整顺序。<br>修改会保存到手机，同步后才会更新大鹅。</p><div class="device"><button class="primary" id="sync">同步这一周到大鹅</button><p class="syncnote">手机草稿与设备计划一致</p></div></div>
+<div id="arrange-todo" role="tabpanel" aria-labelledby="tab-todo" hidden><div class="arrange-heading"><h3>记件小事</h3><span class="small">留给今天的自己</span></div><form id="todo-form" class="todo-entry"><input id="todo-input" aria-label="新的待办" placeholder="比如，下楼走走" maxlength="80" required><button type="submit" aria-label="添加待办">＋</button></form><div id="todo-list" aria-live="polite"></div><p class="arrange-footnote">安卓版已支持添加、修改、完成后自动蓝牙同步。本网页仅编辑浏览器草稿，可在开发板网页预览查看，不会写入实际设备。</p></div>
+</section>
+<section id="pet" hidden><header><div><small>嘎？你来找我玩啦。</small><h2>逗鹅玩</h2></div><span class="badge connection">未连接</span></header><div id="petgarden"></div><div class="petactions"><button data-action="wing"><span>✧</span>拍翅膀</button><button data-action="bow"><span>⌄</span>低头瞅瞅</button><button data-action="walk"><span>↔</span>去溜达</button><button data-action="idle"><span>☾</span>歇一会儿</button></div><p class="small" style="margin-top:22px">点一下，桌上那只大鹅就会动起来。<br>动作结束后，它会继续自己的散步。</p><details class="empty-copy" open><summary>专注结束提醒</summary><form id="reminder-form"><label>到点说什么<input id="reminder-text" maxlength="28" required></label><div class="empty-copy-actions"><button class="primary" type="submit">保存提醒 · 预览</button><button class="link" id="reminder-default" type="button">恢复默认</button></div><p class="small">正式 App 由豆包生成声音。生成时大鹅用 USB 接 Macbook，保存好后可离线播放。本预览只保存文字。</p></form></details><details class="empty-copy" id="empty-copy-editor"><summary>没任务时，屏幕说什么？　编辑 ↗</summary><p class="small">连续 5 分钟没有运行或待查看任务时显示。刚看完回复不会立刻催工。第二行会放大。</p><form id="empty-copy-form"><label>第一行<input id="empty-line-0" maxlength="20" required></label><label>第二行 · 大字<input id="empty-line-1" maxlength="30" required></label><label>第三行 · 表情或短句<input id="empty-line-2" maxlength="16" required></label><div class="empty-copy-preview" aria-label="无任务文案预览"><p id="empty-preview-line-0"></p><p id="empty-preview-line-1"></p><p id="empty-preview-line-2"></p></div><div class="empty-copy-actions"><button class="primary" type="submit">保存到预览</button><button class="link" id="empty-copy-reset" type="button">恢复默认设置</button></div><p class="small">本页保存后，开发板预览会一起更新。正式 App 和实物同步待确认后接入。</p></form></details></section>
+</main><nav class="navbar" aria-label="主导航"><button data-page="home" class="active"><span class="navicon">⌂</span>小院</button><button data-page="plan"><span class="navicon">☷</span>安排</button><button data-page="pet"><span class="navicon">♧</span>逗鹅</button></nav><div class="toast" role="status" id="toast"></div></div></div>
+<script src="goose-empty-state.js?v=1"></script>
+<script>
+// 可点击设计稿，不含蓝牙写入；任务源只读，忽略/待办/提醒文案可保存在当前浏览器。
+const week=['周一','周二','周三','周四','周五','周六','周日'];
+const plans=week.map(()=>['优色林','A醇','PM乳']);
+// 当前手机使用UTC+8；日期自动生成，不把旧设计稿的10月20日写死。
+const now = new Date();
+const weekday = new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Shanghai',weekday:'short'}).format(now);
+const today = {Mon:0,Tue:1,Wed:2,Thu:3,Fri:4,Sat:5,Sun:6}[weekday];
+let day=today, connected=true, toastTimer;
+let voiceTimer;
+// 固定可信SVG，不使用用户输入生成HTML；按钮只展示麦克风或停止图标。
+const MIC_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg>';
+/** 显示中国日期和时间；无参数/返回值，仅更新DOM，不访问外部服务。 */
+function updateClock(){const parts=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'numeric',day:'numeric',weekday:'long'}).formatToParts(new Date());const part=t=>parts.find(p=>p.type===t)?.value??'';document.querySelector('#today-date').textContent=part('month')+' 月 '+part('day')+' 日 · '+part('weekday');document.querySelector('#clock').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit'}).format(new Date());}
+/** 演示连接状态；value为布尔值，无返回值/外部操作，状态切换同时停止演示语音定时器。 */
+function setConnection(value){
+  connected=value;
+  clearTimeout(voiceTimer);
+  setVoiceState('idle');
+  document.querySelectorAll('.connection').forEach(b=>b.textContent=value?'已连接':'未连接');
+  const button=document.querySelector('#connect');
+  button.dataset.connected=String(value);
+  button.title=value?'断开连接':'连接上次的大鹅';
+  button.setAttribute('aria-label',button.title);
+  document.querySelector('#connection-label').textContent=value?'已连接':'连接大鹅';
+  document.querySelector('#battery-label').textContent=value?'设备电量约 100%':'中国时间 UTC+8';
+  document.querySelector('#voice-button').disabled=!value;
+  document.querySelector('#speech').textContent=value?'今晚也要好好照顾自己。':'嘎，等你连上我。';
+  document.querySelector('#preview-connected').classList.toggle('active',value);
+  document.querySelector('#preview-offline').classList.toggle('active',!value);
+  document.querySelector('#sync').disabled=!value;
+  document.querySelector('.syncnote').textContent=value?'手机草稿与设备计划一致':'请先到“小院”连接大鹅';
+}
+/** 更新图标按钮及无障碍提示；phase为idle/listening/thinking，无返回值或外部请求。 */
+function setVoiceState(phase){
+  const button=document.querySelector('#voice-button');
+  const active=phase!=='idle';
+  button.dataset.active=active?'1':'0';
+  button.setAttribute('aria-pressed',String(active));
+  button.title=active?'结束这次对话':'跟它说话';
+  button.setAttribute('aria-label',button.title);
+  button.innerHTML=active?'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>':MIC_ICON;
+  document.querySelector('#voice-status').textContent={idle:'收音已关闭',listening:'演示：我在听',thinking:'演示：正在准备回答'}[phase];
+}
+/** 显示页面内反馈；message 为字符串，无返回值，无外部请求。 */
+function toast(message){const el=document.querySelector('#toast');el.textContent=message;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',2600);}
+/** 切换设计稿页面；page 为 home/plan/pet，无返回值，输入由固定导航产生。 */
+function navigate(page){for(const id of ['home','plan','pet'])document.getElementById(id).hidden=id!==page;document.querySelectorAll('.navbar button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelector('main').scrollTop=0;if(page==='plan')renderEditor();}
+/** 渲染所选日期的可编辑列表；无参数/返回值，不保存到设备或浏览器存储。 */
+function renderEditor(){document.querySelector('#daytitle').textContent=week[day]+' · 晚间顺序';document.querySelectorAll('#days button').forEach((b,i)=>b.classList.toggle('active',i===day));const list=document.querySelector('#editor');list.replaceChildren();plans[day].forEach((name,index)=>{const li=document.createElement('li');const number=document.createElement('span');number.className='num';number.textContent=String(index+1).padStart(2,'0');const input=document.createElement('input');input.value=name;input.maxLength=16;input.setAttribute('aria-label','第'+(index+1)+'步护肤品');input.oninput=()=>plans[day][index]=input.value;li.append(number,input);for(const [label,offset] of [['↑',-1],['↓',1]]){const b=document.createElement('button');b.className='move';b.textContent=label;b.setAttribute('aria-label',(offset<0?'上移':'下移')+'第'+(index+1)+'步');b.disabled=index+offset<0||index+offset>=plans[day].length;b.onclick=()=>{const target=index+offset;[plans[day][index],plans[day][target]]=[plans[day][target],plans[day][index]];renderEditor();};li.append(b);}const remove=document.createElement('button');remove.className='delete';remove.textContent='×';remove.setAttribute('aria-label','删除第'+(index+1)+'步');remove.onclick=()=>{plans[day].splice(index,1);renderEditor();};li.append(remove);list.append(li);});}
+/** 在预览中更换鹅的动作帧；kind 为动作键，无返回值，不向实物发送命令。 */
+function animatePet(kind){const goose=document.querySelector('#pet .goose');const rows={wing:3,bow:5,walk:1,idle:0};goose.style.backgroundPosition='0 -'+(rows[kind]*104)+'px';goose.style.animation='none';if(kind==='walk')goose.style.animation='waddle 1.3s steps(4) infinite';else if(kind!=='idle'){let frame=0;const row=rows[kind];const count=kind==='wing'?4:8;const timer=setInterval(()=>{goose.style.backgroundPosition=(-(frame++%count)*96)+'px -'+(row*104)+'px';if(frame>=count*2)clearInterval(timer);},200);}document.querySelector('#pet .bubble').textContent={wing:'嘎！伸个懒腰。',bow:'瞅瞅，有啥好吃的？',walk:'去池塘边溜达一下。',idle:'歇会儿，陪着你。'}[kind];toast('预览动作 · 未向设备发送指令');}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>navigate(b.dataset.page));
+week.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name.slice(1);b.setAttribute('aria-label',name);b.onclick=()=>{day=i;renderEditor();};document.querySelector('#days').append(b);});
+document.querySelector('#connect').onclick=()=>{setConnection(!connected);toast(connected?'演示：已连接上次的大鹅':'演示：已主动断开连接');};
+document.querySelector('#preview-connected').onclick=()=>setConnection(true);
+document.querySelector('#preview-offline').onclick=()=>setConnection(false);
+document.querySelector('#preview-reset').onclick=()=>navigate('home');
+// 演示一次语音状态流转，不申请麦克风权限，也不请求云端API。
+document.querySelector('#voice-button').onclick=()=>{
+  if(!connected)return;
+  clearTimeout(voiceTimer);
+  const bubble=document.querySelector('#speech');
+  if(document.querySelector('#voice-button').dataset.active==='1'){
+    setVoiceState('idle');bubble.textContent='嘎，等你想说再叫我。';return;
+  }
+  setVoiceState('listening');bubble.textContent='我在听，你说吧。';
+  toast('仅演示界面，不会真的收音');
+  voiceTimer=setTimeout(()=>{
+    setVoiceState('thinking');bubble.textContent='让我想一想，嘎。';
+    voiceTimer=setTimeout(()=>{setVoiceState('idle');bubble.textContent='嘎，今天也要照顾好自己。';},1800);
+  },2400);
+};
+document.querySelector('#add').onclick=()=>{if(plans[day].length>=6){toast('第一版每晚最多安排 6 步');return;}plans[day].push('新的护肤品');renderEditor();};
+document.querySelector('#sync').onclick=()=>toast(connected?'演示同步完成 · 实物内容未更改':'先到“小院”连接演示设备，再体验同步');
+document.querySelector('#petgarden').append(document.querySelector('#garden').cloneNode(true));
+document.querySelector('#pet #garden').removeAttribute('id');document.querySelector('#pet #speech').removeAttribute('id');
+document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>animatePet(b.dataset.action));renderEditor();setConnection(true);updateClock();setInterval(updateClock,60000);
+
+// 番茄钟在浏览器独立计时，仅验证交互；实物版将由固件计时并播放预存语音。
+let focusMinutes=25, focusPhase='idle', pausedPhase='focus', focusRemaining=1500, focusDeadline=0;
+/** 重绘计时卡片；无参数/返回值，不播音、不调用设备，所有阶段都显示真实演示状态。 */
+function renderFocus(){
+  const labels={idle:'开始专注',focus:'暂停',paused:'继续',done:'休息 5 分钟',break:'暂停',breakDone:'回到小院'};
+  document.querySelector('#focus-action').textContent=labels[focusPhase];
+  document.querySelector('#focus-card').dataset.phase=focusPhase;
+  const seconds=Math.max(0,focusRemaining);
+  document.querySelector('#focus-time').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+  document.querySelector('#focus-time').setAttribute('aria-label','剩余'+Math.floor(seconds/60)+'分'+seconds%60+'秒');
+  const notes={idle:'按一下设备 KEY，开始 '+focusMinutes+' 分钟',focus:'专注中 · KEY 暂停，长按取消',paused:'已暂停 · 再按 KEY 继续',done:'专注结束 · 预定播报提醒休息',break:'休息中 · 5 分钟后轻声提醒',breakDone:'休息结束 · 按 KEY 开始下一轮'};
+  document.querySelector('#focus-note').textContent=notes[focusPhase];
+  document.querySelectorAll('[data-minutes]').forEach(button=>{button.disabled=focusPhase!=='idle';const selected=Number(button.dataset.minutes)===focusMinutes;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));});
+}
+/** 到期时结束当前阶段；无参数/返回值，同一截止时间只触发一次，仅气泡和提示演示播报内容。 */
+function finishFocus(){
+  if(focusPhase!=='focus'&&focusPhase!=='break')return;
+  const rest=focusPhase==='break';
+  focusRemaining=0;focusPhase=rest?'breakDone':'done';focusDeadline=0;
+  const message=rest?'休息结束啦，准备好再开始。':(document.getElementById('reminder-text').value||'专注结束啦，起来活动一下吧。');
+  document.querySelector('#speech').textContent=message;
+  document.querySelector('#focus-announcement').textContent=message;
+  toast('预定语音：'+message+'（本页不播音）');renderFocus();
+}
+/** 模拟短按KEY；无参数/返回值，空闲开始、运行暂停、暂停继续，到点后由用户开启休息。 */
+function pressFocusKey(){
+  if(focusPhase==='focus'||focusPhase==='break'){
+    focusRemaining=Math.max(0,Math.ceil((focusDeadline-Date.now())/1000));
+    if(focusRemaining===0){finishFocus();return;}
+    pausedPhase=focusPhase;focusPhase='paused';focusDeadline=0;
+  }else if(focusPhase==='paused'){
+    focusPhase=pausedPhase;focusDeadline=Date.now()+focusRemaining*1000;
+  }else if(focusPhase==='breakDone'){resetFocus();return;
+  }else{
+    focusRemaining=focusPhase==='done'?300:focusMinutes*60;
+    focusPhase=focusPhase==='done'?'break':'focus';focusDeadline=Date.now()+focusRemaining*1000;
+  }
+  renderFocus();
+}
+/** 取消并恢复所选时长；无参数/返回值，对应将来固件KEY长按，当前只重置浏览器状态。 */
+function resetFocus(){focusPhase='idle';focusRemaining=focusMinutes*60;focusDeadline=0;renderFocus();}
+/** 用截止时间更新剩余秒数；无参数/返回值，避免后台标签页节流造成计时漂移，不进行网络请求。 */
+function tickFocus(){if(focusPhase!=='focus'&&focusPhase!=='break')return;focusRemaining=Math.max(0,Math.ceil((focusDeadline-Date.now())/1000));if(focusRemaining===0)finishFocus();else renderFocus();}
+document.querySelector('#focus-action').onclick=pressFocusKey;
+document.querySelector('#simulate-key').onclick=()=>{navigate('home');pressFocusKey();};
+document.querySelector('#focus-reset').onclick=resetFocus;
+document.querySelector('#simulate-expiry').onclick=()=>{navigate('home');if(focusPhase!=='focus'&&focusPhase!=='break'){focusPhase='focus';}finishFocus();};
+document.querySelectorAll('[data-minutes]').forEach(button=>button.onclick=()=>{focusMinutes=Number(button.dataset.minutes);resetFocus();});
+renderFocus();setInterval(tickFocus,1000);
+
+/** 更新三行编辑器和示意文字；lines为三条字符串，无返回值，使用textContent避免把用户内容当HTML。 */
+function renderEmptyEditor(lines){lines.forEach((line,i)=>{document.getElementById('empty-line-'+i).value=line;document.getElementById('empty-preview-line-'+i).textContent=line;});}
+for(let i=0;i<3;i++)document.getElementById('empty-line-'+i).addEventListener('input',event=>{document.getElementById('empty-preview-line-'+i).textContent=event.target.value;});
+document.getElementById('empty-copy-form').addEventListener('submit',event=>{event.preventDefault();try{const lines=GooseEmptyState.save([0,1,2].map(i=>document.getElementById('empty-line-'+i).value));renderEmptyEditor(lines);toast('已保存，开发板预览已更新');console.info('EMPTY_COPY_PREVIEW_SAVED');}catch(error){toast(error.message||'保存失败，请重试');}});
+/** 恢复并保存固定默认三行；无参数/返回值，立即联动设备预览；存储失败只提示，不虚报保存成功。 */
+function resetEmptyCopy(){try{const lines=GooseEmptyState.save(GooseEmptyState.defaults);renderEmptyEditor(lines);toast('已恢复默认设置');console.info('EMPTY_COPY_PREVIEW_RESET');}catch{toast('恢复失败，请重试');}}
+document.getElementById('empty-copy-reset').addEventListener('click',resetEmptyCopy);
+renderEmptyEditor(GooseEmptyState.read());
+
+console.info("UI_PREVIEW_READY device=Mate40Pro viewport=384x792 density=3 mode=demo");
+
+// 提醒预览只保存当前文字，不发网络请求，也不访问设备。
+const reminderDefault='专注结束啦，起来活动一下吧。';
+const reminderInput=document.getElementById('reminder-text');
+try{reminderInput.value=localStorage.getItem('goose-focus-reminder')||reminderDefault;}catch(_){reminderInput.value=reminderDefault;}
+document.getElementById('reminder-form').onsubmit=event=>{event.preventDefault();try{localStorage.setItem('goose-focus-reminder',reminderInput.value.trim());toast('提醒文字已保存到预览');}catch(_){toast('未能保存，请重试');}};
+document.getElementById('reminder-default').onclick=()=>{reminderInput.value=reminderDefault;};
+</script>
+<script src="goose-arrange.js?v=20261021-todo-sync"></script></body></html>

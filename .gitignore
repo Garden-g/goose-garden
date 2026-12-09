@@ -1,0 +1,29 @@
+.tools/
+build/
+**/__pycache__/
+.DS_Store
+
+/dist/
+/logs/
+/official-docs/
+/design/*.png
+/design/*.gif
+.kotlin/
+
+# 本机开发记录和拍摄草稿
+/CONTEXT.md
+/抖音拍摄脚本.md
+
+# 项目凭证，禁止提交
+.env
+.env.*
+key.properties
+local.properties
+*.keystore
+*.jks
+*.key
+*.p12
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*

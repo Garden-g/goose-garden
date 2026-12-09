@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大鹅桌宠 · UI 预览</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#eeede8;color:#252620;font:14px -apple-system,BlinkMacSystemFont,sans-serif;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;padding:10px;overflow:hidden}
+  .page-header{width:100%;max-width:none;margin:0}
+  h1{font-size:21px;margin:0 0 6px;font-weight:600}
+  p{margin:0;color:#6b6c63;line-height:1.6;font-size:12px}
+  .workspace{display:grid;grid-template-columns:minmax(155px,1fr) minmax(320px,2.2fr) minmax(165px,1.1fr);gap:8px;width:100%;max-width:none;margin:0;min-height:0;align-items:stretch}
+  .controls{display:grid;grid-auto-rows:minmax(min-content,1fr);gap:8px;height:100%;min-height:0;overflow-y:auto;scrollbar-width:thin}
+  .control-group{display:flex;flex-direction:column;min-height:0;padding:10px;background:#f8f7f2;border:1px solid #dcdcd1;border-radius:10px}
+  .control-group h2{font-size:12px;line-height:1.3;margin:0 0 8px;color:#656956;font-weight:600}
+  nav{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;align-content:stretch;flex:1}nav button{min-height:32px}nav label,nav span{align-self:center}
+  button{font:inherit;font-size:12px;line-height:1.4;border:1px solid #c6c7bd;border-radius:6px;padding:6px 8px;background:#fff;cursor:pointer;flex:1 1 auto;min-width:0}
+  button:hover{background:#e9ecdf}button:focus-visible{outline:2px solid #536749;outline-offset:2px}
+  button[aria-pressed=true]{background:#262820;color:white;border-color:#262820}
+  [hidden]{display:none!important}
+  nav span[role=status],#view-note{flex-basis:100%;font-size:11px!important;line-height:1.5;color:#6b6c63}
+  nav label{font-size:12px}
+  .stage{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:8px;height:100%;overflow-y:auto;scrollbar-width:thin}.stage-tools{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(min-content,1fr) minmax(50px,auto);gap:8px;min-height:0}.stage-tools .control-group:last-child{grid-column:1/-1}
+  .device{padding:12px;background:#262820;border-radius:12px;box-shadow:0 14px 32px #0002;width:100%}
+  canvas{width:100%;display:block;image-rendering:pixelated;background:white;aspect-ratio:4/3}
+  .stage-note{font-size:11px;color:#77796d;text-align:center}
+  details{font-size:12px;color:#6b6c63;line-height:1.6}summary{cursor:pointer}details p{padding-top:8px}
+  @media(max-width:900px){h1{font-size:18px}.control-group{padding:8px}.device{padding:8px}button{font-size:11px;padding:5px 6px}}
+  @media(max-width:650px){body{height:auto;min-height:100dvh;overflow:auto}.workspace{grid-template-columns:1fr 1fr}.stage{grid-column:1/-1;grid-row:1}.controls{height:auto;max-height:none;overflow:visible}.stage{height:auto;overflow:visible;grid-template-rows:auto auto auto auto}.stage-tools{min-height:240px}.page-header p{font-size:11px}}
+</style>
+<header class="page-header"><h1>大鹅的桌面：ToDo 在左，Loong 在右。</h1><p>400 × 300 · 左 ToDo / 右 Loong 布局已刷入 · Loong 正文仅网页示例，设备已接真实消息</p></header>
+<main class="workspace">
+<aside class="controls" aria-label="显示与专注控制"><section class="control-group"><h2>专注与播放</h2><nav aria-label="专注与播放"><button id="key">按一下 KEY</button><button id="key-long">长按 KEY · 取消</button><button id="expiry">模拟到点</button><button id="pause" aria-pressed="false">暂停动画</button></nav></section><section class="control-group"><h2>显示方式</h2><nav aria-label="预览清晰度"><button id="view-clear" aria-pressed="true">清晰排版</button><button id="view-pixels" aria-pressed="false">实机像素 · 400×300</button><span id="view-note" style="align-self:center;color:#6b6c63;font-size:12px">高清渲染看布局；字形细节以实机为准</span></nav></section><section class="control-group"><h2>时间与护肤</h2><nav aria-label="预览时间"><button id="time-now">当前时间</button><button id="time-day">模拟 22:00 · 隐藏护肤</button><button id="time-night">模拟 23:00 · 显示护肤</button></nav></section><section class="control-group"><h2>消息时间</h2><nav aria-label="Loong消息时间预览"><button data-loong-age="0" aria-pressed="true">消息：刚刚</button><button data-loong-age="3">3 分钟前</button><button data-loong-age="10">10 分钟前</button><button data-loong-age="1440">昨天</button></nav></section></aside>
+<div class="stage"><div class="device"><canvas id="screen" width="400" height="300" aria-label="大鹅桌宠界面预览"></canvas></div><div class="stage-tools" aria-label="待办与宠物动作"><section class="control-group"><h2>待办与空闲</h2><nav aria-label="待办预览"><button id="dot-preview">切换 Loong 提示 / 空态</button><button id="todo-empty">没有待办</button><button id="todo-saved">手机网页草稿</button><button id="todo-next">下一页待办</button><button id="todo-auto" aria-pressed="false">自动翻页</button><button id="empty-preview" aria-pressed="false">预览空闲满5分钟</button></nav></section><section class="control-group"><h2>北极熊</h2><nav aria-label="北极熊动作预览"><button data-bear-action="">北极熊自动活动</button><button data-bear-action="wave">抬爪</button><button data-bear-action="jump">蹦一下</button><button data-bear-action="look">东张西望</button><button data-bear-action="sleep">打盹</button><button data-bear-action="belly">四脚朝天</button><span id="bear-status" role="status" style="align-self:center">安静陪着你</span></nav></section><section class="control-group"><h2>大鹅动作</h2><nav aria-label="大鹅动作"><button data-mode="walk" aria-pressed="true">溜达</button><button data-mode="wing" aria-pressed="false">拍翅膀</button><button data-mode="bow" aria-pressed="false">低头瞅瞅</button></nav></section></div><p class="stage-note">左侧调显示与计时，右侧试宠物动作 · 按钮仅操作网页预览</p><details><summary>显示说明</summary><p>背景为稀疏黑白星空，大量细星点穿插少量大小五角星，各自缓慢随机明灭，避开文字与状态；暂停动画时同时暂停闪烁。顶栏循环：鹅散步 → 空火箭从左边接鹅 → 向右飞出 → 从左边载鹅回来 → 鹅下来 → 空火箭向右飞出，再循环。整段约33秒，所有动画限制在最上方34px，不遮住ToDo与Codex；鹅仍用清晰小像素帧。支持下一段、重播、暂停和关闭；专注双宠、拌嘴打闹、翻滚绕屏幕及跟随“芜湖”气泡已刷入；仅文字、不发声。顶栏循环已在实机运行；本次左右布局、北极熊动作与消息时间已刷入；Loong 正文仅网页示例，设备已接真实消息接口，网页按钮只操作预览。</p></details></div>
+<aside class="controls" aria-label="宠物动画控制"><section class="control-group"><h2>专注双宠</h2><nav aria-label="专注双宠预览"><button data-focus-pets="0">专注双宠</button><button data-focus-pets="48">碰面拌嘴</button><button data-focus-pets="64">打闹一下</button><button data-focus-pets="80">熊绕屏幕 · 芜湖</button><span id="focus-pet-status" role="status">网页按钮仅预览 · 双宠动画已刷入</span></nav></section><section class="control-group"><h2>鹅熊打招呼</h2><nav aria-label="鹅熊互动预览"><button id="pet-interaction">鹅熊打招呼</button><span id="pet-interaction-status" role="status" style="align-self:center">各忙各的，约两分钟偶遇一次 · 网页按钮仅预览</span></nav></section><section class="control-group"><h2>摸鱼警告</h2><nav aria-label="大鹅啄屏幕预览"><button id="peck-preview" aria-pressed="false">🪿 变大！又在摸鱼？</button><button id="peck-stop" hidden>收住大鹅</button><label style="align-self:center;display:flex;align-items:center;gap:6px"><input type="checkbox" id="peck-sound" checked>播放语音</label><span id="peck-status" role="status" style="align-self:center;font-size:12px;color:#6b6c63">只预览，先不刷设备。</span></nav></section><section class="control-group"><h2>鹅与火箭</h2><nav aria-label="冒险故事预览"><button id="story-toggle" aria-pressed="true">顶栏往返循环</button><button id="story-next">下一段</button><button id="story-replay">从鹅散步开始</button><span id="story-status" role="status" style="align-self:center">鹅在顶端溜达</span></nav></section></aside>
+</main>
+<audio id="peck-audio" preload="auto" src="assets/goose-slacking.mp3"></audio>
+<script src="goose-empty-state.js?v=1"></script>
+<script src="goose-dashboard.js?v=20261022-pet-duo-board-1"></script>
+</html>

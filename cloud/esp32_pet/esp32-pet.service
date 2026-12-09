@@ -1,0 +1,29 @@
+[Unit]
+Description=ESP32 Pet cloud connectivity service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+WorkingDirectory=/srv/esp32-pet
+ExecStart=/usr/bin/python3 -u /srv/esp32-pet/server.py
+# Only the local Caddy reverse proxy connects to the backend.
+Environment=ESP32_PET_BIND=127.0.0.1
+Environment=ESP32_PET_PORT=18832
+EnvironmentFile=/etc/esp32-pet.env
+StateDirectory=esp32-pet
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=3
+MemoryMax=64M
+CPUQuota=10%
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+# BEGIN ESP32_PET
+esp32-pet-origin.cooloong.asia {
+    tls {
+        issuer acme https://acme-v02.api.letsencrypt.org/directory
+    }
+    header {
+        -Server
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "no-referrer"
+    }
+    reverse_proxy 127.0.0.1:18832 {
+        transport http {
+            dial_timeout 3s
+            response_header_timeout 5s
+        }
+    }
+}
+# END ESP32_PET

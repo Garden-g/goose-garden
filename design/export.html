@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><title>设备素材导出</title>
+<canvas id="screen" width="400" height="300"></canvas>
+<button id="pause" hidden></button><button id="export">导出已确认的小院素材</button>
+<script src="goose-ui.js?v=20261020-no-label-2"></script>
+<script>
+/** 导出 Canvas 的单色/透明掩码位；参数为 ImageData 和是否导出透明掩码，返回字节数组，无外部副作用。 */
+function pack(data, mask=false) {
+  const bytes=[];
+  for(let y=0;y<data.height;y++)for(let x=0;x<data.width;x+=8){
+    let byte=0;
+    for(let bit=0;bit<8&&x+bit<data.width;bit++){
+      const i=(y*data.width+x+bit)*4;
+      // Canvas 的 1px 边框落在整数坐标时，会分摊为两列约 50% 灰色像素。
+      // 用 224 而非 128 作为墨迹阈值，保留这些可见细线；纯黑白鹅素材不受影响。
+      if(data.data[i+3]>=128 && (mask || data.data[i]<224))byte|=1<<bit;
+    }
+    bytes.push(byte);
+  }
+  return bytes;
+}
+/** 按用户确认的预览导出设备位图；无参数/返回值，素材未加载时提示重试，不访问设备。 */
+document.getElementById('export').onclick=()=>{
+  if(!monochrome){alert('素材还在加载，请稍后重试');return;}
+  paused=true;tick=0;mode='walk';drawFrame(false);
+  // 动态时间、电量和台词交给固件绘制，静态场景和中文护肤卡片保持预览原样。
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,400,55);ctx.fillRect(151,85,129,18);
+  const background=pack(ctx.getImageData(0,0,400,300));
+  const layer=document.createElement('canvas');layer.width=108;layer.height=117;
+  const pen=layer.getContext('2d');pen.imageSmoothingEnabled=false;
+  const frames=[];
+  for(const [row,count] of [[1,8],[2,8],[3,4],[5,8]])for(let column=0;column<count;column++){
+    pen.clearRect(0,0,108,117);pen.drawImage(monochrome,column*192,row*208,192,208,0,0,108,117);
+    const data=pen.getImageData(0,0,108,117);frames.push({bits:pack(data),mask:pack(data,true)});
+  }
+  const blob=new Blob([JSON.stringify({width:400,height:300,spriteWidth:108,spriteHeight:117,background,frames})],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='goose-garden-assets.json';a.click();
+  document.getElementById('export').textContent='已导出 28 帧动作与小院背景';
+};
+</script>
