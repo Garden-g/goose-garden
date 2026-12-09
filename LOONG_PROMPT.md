@@ -1,4 +1,4 @@
-# 给 Dot 的 Loong 桌宠推送说明
+# Dot 桌宠推送说明
 
 你运行在云端，请通过下面的公网HTTPS接口向我的ESP32 Pet桌宠发送短提示；无需访问我的Macbook或本地文件。
 
@@ -16,12 +16,12 @@
 
 JSON正文：
 ```json
-{"id":"loong-pages-resume-20261208","title":"Loong 测试","text":"桌宠的消息通道已换地址。","ttl_seconds":600}
+{"id":"dot-push-test-20261209","title":"Dot 测试","text":"桌宠的消息通道已换地址。","ttl_seconds":600}
 ```
 
 收到ok:true、stored:true只代表云端保存成功，不能宣称板子已显示。
 
-随后请求GET https://racknerd-esp32-pet-garden.pages.dev/api/loong/status，使用相同Authorization头；每隔15秒查询一次，最多4次。只有message.id为loong-pages-resume-20261208且message.displayed为true，才能告诉我实机已显示。超时就如实报告云端已保存、设备显示尚未确认，停止查询，不要重发新id。
+随后请求GET https://racknerd-esp32-pet-garden.pages.dev/api/loong/status，使用相同Authorization头；每隔15秒查询一次，最多4次。只有message.id为dot-push-test-20261209且message.displayed为true，才能告诉我实机已显示。超时就如实报告云端已保存、设备显示尚未确认，停止查询，不要重发新id。
 
 ## 后续规则
 

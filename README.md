@@ -1,10 +1,10 @@
 # 大鹅花园
 
-基于 Waveshare ESP32-S3-RLCD-4.2 的桌宠。Mac 通过蓝牙向板子同步 Codex 聊天状态，Loong 通过 HTTPS 推送短消息。手机应用负责配网和日常操作。
+基于 Waveshare ESP32-S3-RLCD-4.2 的桌宠。Mac 通过蓝牙向板子同步 Codex 聊天状态，Dot 通过 HTTPS 推送短消息。手机应用负责配网和日常操作。
 
-## 给 Dot 的 Loong 推送说明
+## Dot 推送说明
 
-[打开最新版 LOONG_PROMPT.md](LOONG_PROMPT.md)。其中包含发送地址、测试消息和板端回执的检查方法。2026-12-08 起使用项目的 Cloudflare Pages 域名，沿用 Loong 安全配置中的 `ESP32_PET_PUBLISH_TOKEN`。
+[查看 Dot 推送配置](LOONG_PROMPT.md)。其中包含发送地址、测试消息和板端回执的检查方法。2026-12-08 起使用项目的 Cloudflare Pages 域名，沿用 Dot 安全配置中的 `ESP32_PET_PUBLISH_TOKEN`。
 
 ## 2026-12-09 的 Codex 同步修复
 
@@ -16,7 +16,7 @@ Codex 的 SQLite 历史可能落后于当前聊天日志。同步现在以更新
 |---|---|
 | [firmware/goose_garden](firmware/goose_garden) | ESP32-S3 固件、显示、蓝牙与 Wi-Fi |
 | [scripts](scripts) | Mac 端 Codex 同步桥接和本地开发工具 |
-| [cloud/esp32_pet](cloud/esp32_pet) | Loong HTTP 服务与 Cloudflare Pages 转发 |
+| [cloud/esp32_pet](cloud/esp32_pet) | Dot 推送服务与 Cloudflare Pages 转发 |
 | [mobile/goose_app](mobile/goose_app) | Flutter 手机应用 |
 | [design](design) | 界面预览和共用素材 |
 | [tests](tests) | 同步、消息和设备协议测试 |
